@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Contact us at Blue Horizon Auto</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="base.css" />
+  <link rel="stylesheet" type="text/css" href="style1.css" />
+  <link rel="stylesheet" type="text/css" href="layout_style.css" />
+</head>
+<body>
+  <header>
+    <h1>Blue Horizon Auto</h1>
+    <h4>Browse Our Inventory below!</h4>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero small">
+    <div class="hero-inner">
+      <h2>Contact Us</h2>
+    </div>
+  </section>
+
+  <main>
+    <div class="contact-grid">
+      <aside id="contact">
+        <h3>Address</h3>
+        <address>
+        Blue Horizon Auto<br />
+        1234 Example Blvd,<br />
+        Anytown, CO 80000
+      </address>
+        <h3>Phone</h3>
+        <p><a href="tel:720-555-0142">720-555-0142</a></p>
+        <h3>Email</h3>
+        <p><a href="mailto:info@example.com">info@example.com</a></p>
+        <h3>Hours</h3>
+        <dl class="hours">
+        <dt>Monday – Saturday</dt><dd>10:30 am – 6:30 pm</dd>
+        <dt>Sunday</dt><dd>Closed</dd>
+      </dl>
+      </aside>
+
+      <form class="card" name="frmInput" id="contactForm">
+        <p>If you are interested in a car we have for sale, please give us a call or send us a message. We will respond to you as soon as possible!</p>
+        <p class="req-note">* Indicates required information</p>
+        <br />
+        <fieldset>
+          <legend>Contact Information</legend>
+          <div class="field">
+            <label for="name">Name *</label>
+            <input type="text" name="name" id="name" required />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="email">Email Address *</label>
+              <input type="email" name="email" id="email" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" name="phone" id="phone" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Request</legend>
+          <div class="row">
+            <div class="field">
+              <label for="topic">Request topic *</label>
+              <select id="topic" name="topic" required>
+                <option value="">Select a topic</option>
+                <option value="test-drive">Schedule a test drive</option>
+                <option value="financing">Financing</option>
+                <option value="trade-in">Trade-in / selling my car</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="subject">Subject *</label>
+              <input type="text" name="subject" id="subject" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="question">Ask us your question *</label>
+            <textarea name="question" id="question" rows="5" required></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Do you want to be on our mailing list?</legend>
+          <div class="field inline">
+            <input type="radio" name="mailing_list" id="ml-yes" value="Yes" /><label for="ml-yes">Yes</label>
+            <input type="radio" name="mailing_list" id="ml-no" value="No" /><label for="ml-no">No</label>
+          </div>
+        </fieldset>
+
+        <input type="submit" value="Submit Request" />
+        <p id="formNotice" class="req-note" role="status" hidden>This is a demo website, so your message was not sent. Please call 720-555-0142 instead.</p>
+      </form>
+    </div>
+  </main>
+  <footer>
+    <p>Copyright 2022 by Mustafa Al Hamowandi</p>
+  </footer>
+  <script>
+    // Demo only: the form never sends anything.
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("formNotice").hidden = false;
+      this.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* Products page grid layout */
+header { grid-area: header; }
+section { grid-area: section; }
+main { grid-area: main; }
+footer { grid-area: footer; }
+aside#wishlist { grid-area: aside; }
+
+#product-layout {
+  display: grid;
+  gap: 20px 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 280px;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    'header header header header header'
+    'main main main main aside'
+    'footer footer footer footer footer';
+  align-items: start;
+}
+
+#product-layout header,
+#product-layout footer { align-self: stretch; }
+
+#product-layout main {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 24px 24px;
+}
+
+#product-layout aside#wishlist {
+  margin-right: 24px;
+  position: sticky;
+  top: 16px;
+}
+
+@media (max-width: 760px) {
+  #product-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: 'header' 'main' 'aside' 'footer';
+  }
+  #product-layout main { padding: 0 16px; }
+  #product-layout aside#wishlist { margin: 0 16px; position: static; }
+}
